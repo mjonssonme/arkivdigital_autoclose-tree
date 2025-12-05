@@ -6,4 +6,4 @@ The extension runs entirely in your browser and only interacts with arkivdigital
 
 No analytics. No tracking. No external connections.
 
-*Last updated: December 2024*
+*Last updated: December 2025*

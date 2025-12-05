@@ -1,9 +1,25 @@
-// ArkivDigital Auto-Close Extension v1.0.1
+// ArkivDigital Auto-Close Extension v1.5.0
 // Automatically double-clicks the teal resizer after "Skapa person" / "Create person" is clicked
-// Hold Alt/Option key while clicking to prevent auto-close
+// Behavior depends on toggle setting:
+//   ON (default): Auto-closes unless Alt is held
+//   OFF: Only closes when Alt is held
 
 (function() {
   'use strict';
+
+  let autoCloseOn = true; // Default: auto-close enabled
+
+  // Load setting from storage
+  chrome.storage.sync.get({ autoCloseOn: true }, (result) => {
+    autoCloseOn = result.autoCloseOn;
+  });
+
+  // Listen for setting changes
+  chrome.storage.onChanged.addListener((changes) => {
+    if (changes.autoCloseOn) {
+      autoCloseOn = changes.autoCloseOn.newValue;
+    }
+  });
 
   // Find the teal resizer in the top-right corner
   function findTealCloseIcon() {
@@ -83,22 +99,23 @@
     if (tealIcon) {
       doubleClick(tealIcon);
     } else if (retriesLeft > 0) {
-      // Retry after 250ms if element not found yet
       setTimeout(() => attemptClose(retriesLeft - 1), 250);
     }
   }
 
   // Main click handler
   function handleClick(event) {
-    // Check if Alt/Option is held - if so, don't auto-close
-    if (event.altKey) {
-      return;
-    }
-
     const skapaButton = findSkapaPersonButton(event.target);
+    if (!skapaButton) return;
+
+    const altHeld = event.altKey;
     
-    if (skapaButton) {
-      // Wait 500ms for UI to update, then attempt to close (with up to 3 retries)
+    // Determine if we should close based on toggle and Alt key
+    // Toggle ON:  close unless Alt held
+    // Toggle OFF: close only if Alt held
+    const shouldClose = autoCloseOn ? !altHeld : altHeld;
+
+    if (shouldClose) {
       setTimeout(() => attemptClose(3), 500);
     }
   }
