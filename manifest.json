@@ -1,10 +1,10 @@
 {
   "manifest_version": 3,
   "name": "ArkivDigital Auto-Close",
-  "description": "Automatically closes the tree view after creating a person in ArkivDigital, speeding up the process when building quick-and-dirty trees for DNA Genealogy research.",
+  "description": "Auto-closes tree view after creating persons in ArkivDigital for faster DNA genealogy research.",
   "author": "Mattias Johnsson",
-  "homepage_url": "https://mjonsson.me",
-  "version": "1.5.0",
+  "homepage_url": "https://buymeacoffee.com/mjonsson",
+  "version": "1.5.1",
   "host_permissions": [
     "*://*.arkivdigital.se/*"
   ],
